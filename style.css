@@ -1,0 +1,461 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: rgb(255, 70, 160);
+    --purple: rgb(160, 80, 255);
+    --blue: rgb(70, 180, 255);
+    --white: rgb(255, 240, 250);
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 50, 150, .16), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(100, 50, 255, .18), transparent 35%),
+        #090711;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== RGB LOADING SCREEN ===== */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background:
+        radial-gradient(circle at center,
+        rgba(150, 50, 180, .15),
+        transparent 50%),
+        #090711;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    width: 85%;
+    max-width: 350px;
+    text-align: center;
+}
+
+.loader-heart {
+    font-size: 55px;
+    color: rgb(255, 70, 160);
+    text-shadow:
+        0 0 10px rgb(255, 70, 160),
+        0 0 30px rgb(180, 50, 255);
+
+    animation: heartbeat 1s infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+.loader-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    background: linear-gradient(
+        90deg,
+        rgb(255, 80, 170),
+        rgb(170, 80, 255),
+        rgb(70, 180, 255)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.loader-content p {
+    color: #aaa0b8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+    margin-bottom: 35px;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        rgb(255, 60, 160),
+        rgb(160, 70, 255),
+        rgb(70, 180, 255)
+    );
+    box-shadow: 0 0 15px rgb(255, 70, 200);
+    transition: width .08s linear;
+}
+
+.loading-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #81748d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#percentage {
+    color: rgb(255, 120, 200);
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.tag {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px var(--pink);
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        var(--purple),
+        var(--blue)
+    );
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: rgb 5s linear infinite;
+}
+
+@keyframes rgb {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    color: #aaa0b8;
+    font-size: 13px;
+    margin-top: 15px;
+    margin-bottom: 55px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    cursor: pointer;
+    perspective: 1000px;
+    filter: drop-shadow(0 0 25px rgba(255, 60, 160, .3));
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ff65ad, #9c4aff);
+    border-radius: 8px;
+}
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 130px;
+    background: #fff0f6;
+    color: #bd4385;
+    left: 7.5%;
+    top: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    transition: 1s;
+    z-index: 1;
+}
+
+.letter span {
+    font-size: 35px;
+}
+
+.letter p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f653a1, #8d46d8);
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #c34baf;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: .8s;
+    z-index: 3;
+}
+
+.heart {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 28px;
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-110px);
+    z-index: 5;
+}
+
+.hint {
+    margin-top: 35px;
+    color: #a69bb3;
+    font-size: 12px;
+}
+
+/* LETTER */
+
+.letter-content {
+    display: none;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 60px;
+    animation: appear 1s ease;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+.letter-paper {
+    background: linear-gradient(145deg, #fff0f7, #f7e4ff);
+    color: #59334e;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 50px rgba(255, 70, 160, .25);
+}
+
+.small-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #d85c9c;
+}
+
+.letter-paper h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.divider {
+    width: 60px;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+}
+
+#typing {
+    min-height: 160px;
+    font-size: 13px;
+    line-height: 2.2;
+    text-align: left;
+    white-space: pre-line;
+}
+
+.letter-paper h3 {
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 25px;
+}
+
+.letter-paper .signature {
+    font-size: 30px;
+    color: #db559b;
+}
+
+.bottom-heart {
+    color: #e74c9e;
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 13px 28px;
+    border: 1px solid rgba(255, 100, 190, .5);
+    border-radius: 30px;
+    background: rgba(255, 70, 160, .1);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+    font-family: inherit;
+}
+
+button:hover {
+    background: var(--pink);
+    box-shadow: 0 0 25px var(--pink);
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 50px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #71667c;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 480px) {
+    .letter-paper {
+        padding: 30px 22px;
+    }
+
+    .envelope {
+        transform: scale(.9);
+    }
+
+    .envelope:hover {
+        transform: scale(.9) translateY(-8px);
+    }
+}
+
+
+.photo-album {
+    text-align: center;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.photo-album h2 {
+    color: #ffd5e4;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.photo-album p {
+    color: #d9b6c8;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.slideshow {
+    position: relative;
+    width: 85%;
+    max-width: 320px;
+    height: 300px;
+    margin: auto;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid #ffc5dc;
+    box-shadow: 0 5px 20px rgba(255, 100, 160, 0.25);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide-counter {
+    color: #ffd5e4;
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ALBUM TERSEMBUNYI SEBELUM SURAT DIBUKA */
+#photoAlbum {
+    display: none !important;
+    opacity: 0;
+}
+
+/* ALBUM MUNCUL SETELAH SURAT DIBUKA */
+#photoAlbum.show {
+    display: block !important;
+    animation: albumFadeIn 1.2s ease forwards;
+}
+
+@keyframes albumFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
